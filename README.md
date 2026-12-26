@@ -1,36 +1,38 @@
 # 韩语自习室
 
-[打开复习页](https://zjumxy.github.io/yonsei-korean-1/)
+[打开复习网站](https://zjumxy.github.io/yonsei-korean-1/)
 
-《新延世韩国语》第一、二册的自编复习工具。手机或电脑打开同一个网页即可练习，无需登录。
+配合《新延世韩国语》第 1–6 册使用的自编复习工具。用电脑或手机浏览器打开即可，无需登录。每十课为一个阶段。点击顶部册次按钮切换阶段，搜索、每日任务、练习、收藏和错题会跟着切换。语法对照和以前学过的词卡只指向更早的阶段。
 
-## 按十课选择阶段
+| 教材 | 前十课 | 后十课 | 练习重点 |
+| --- | --- | --- | --- |
+| 第 1 册 | [第 1–10 课](https://zjumxy.github.io/yonsei-korean-1/#home/1-1) | [第 11–20 课](https://zjumxy.github.io/yonsei-korean-1/#home/1-2) | 日常表达、助词与时态 |
+| 第 2 册 | [第 1–10 课](https://zjumxy.github.io/yonsei-korean-1/#home/2-1) | [第 11–20 课](https://zjumxy.github.io/yonsei-korean-1/#home/2-2) | 复合句、敬语与间接转述 |
+| 第 3 册 | [第 1–10 课](https://zjumxy.github.io/yonsei-korean-1/#home/3-1) | [第 11–20 课](https://zjumxy.github.io/yonsei-korean-1/#home/3-2) | 长句拆解、角色扮演与三分钟复述 |
+| 第 4 册 | [第 1–10 课](https://zjumxy.github.io/yonsei-korean-1/#home/4-1) | [第 11–20 课](https://zjumxy.github.io/yonsei-korean-1/#home/4-2) | 长文理解、观点比较与段落写作 |
+| 第 5 册 | [第 1–10 课](https://zjumxy.github.io/yonsei-korean-1/#home/5-1) | [第 11–20 课](https://zjumxy.github.io/yonsei-korean-1/#home/5-2) | 社会议题、论据与反方观点 |
+| 第 6 册 | [第 1–10 课](https://zjumxy.github.io/yonsei-korean-1/#home/6-1) | [第 11–20 课](https://zjumxy.github.io/yonsei-korean-1/#home/6-2) | 学术阅读、研究问题与限时陈述 |
 
-点击页顶的册次按钮切换。每次只展示当前十课，搜索、词卡、每日任务、练习、收藏和错题也限定在该范围。
+## 练习方式
 
-| 复习入口 | 语法专题 | 词卡 | 练习题 |
-| --- | ---: | ---: | ---: |
-| [第一册 · 第 1–10 课](https://zjumxy.github.io/yonsei-korean-1/#home/1-1) | 9 | 475 | 90 |
-| [第一册 · 第 11–20 课](https://zjumxy.github.io/yonsei-korean-1/#home/1-2) | 9 | 400 | 80 |
-| [第二册 · 第 1–10 课](https://zjumxy.github.io/yonsei-korean-1/#home/2-1) | 10 | 400 | 80 |
-| [第二册 · 第 11–20 课](https://zjumxy.github.io/yonsei-korean-1/#home/2-2) | 9 | 400 | 80 |
+- 每日复习安排 10 张词卡和 5 道习题。词卡按回忆情况安排复习日期，练习题优先考虑错题和新题。
+- “语法串讲”按表达意图比较相近形式。对应课次可以回到该课的双语情境或阅读文本。第五册补充的辨析用法带有“对比拓展”标记。
+- 第 3–6 册可先读一篇短文，听读、隐藏译文和还原长句。再逐句做中译韩，打开参考译文自行核对。每课的口头或书面任务配有自查清单，完成后可手动标记。
+- 单词支持按场景筛选、双向回忆和韩文拼写。标星的词卡与语法专题在“我的复习”中查看。电脑上可按 / 搜索，用空格翻卡，按数字键评分或选答案。
+- 共 120 课、97 个语法专题、130 组跨阶段回顾、3,275 张词卡和 970 道练习。跨阶段会结合新语境复现旧词。词卡按韩语词头去重后有 3,037 个，含短语和多义词。
 
-- 每天先练 10 个词和 5 道题，优先复习到期词和错题。离开后可接着完成当天的任务。
-- 语法按用途串讲。每个专题先对比四句，再看接续、双语例句和常见误区。后续阶段可点击“回顾”查阅前面用过的形式，共 50 组对照。
-- 选择“按课复习”练习情境对话。隐藏中文检查理解，隐藏韩文练习复述。
-- 词卡按场景分组，可练看韩语想中文、看中文说韩语和拼写。跨阶段重遇同一词时，可以对照旧例句。各阶段的评分独立。
-- 点击星号收藏词卡或语法专题。电脑上可按 / 搜索、空格翻卡、数字键评分或选答案。听读需要系统提供韩语语音。
+## 进度与隐私
 
-## 保存进度
+学习记录及草稿保存在本机浏览器。换设备前，从右上角的设置导出 JSON，再到另一台设备导入。备份文件包含自己写的文本，请妥善保管。新版可读取原有第一阶段、前两册的进度。导入旧版文件只覆盖相应范围，导入六册版会替换全部记录。
 
-进度保存在本机的浏览器里。原前十课版本的记录会自动读取。切换设备时可在右上角的设置中导出 JSON 文件，在另一台设备上确认导入。导入新版文件会替换四阶段记录，旧版文件只替换第一阶段。请先备份需要保留的进度。
+单独保存 [index.html](./index.html) 后可离线打开。GitHub Pages 在线版在首次缓存完成后也支持断网复习。朗读需要设备安装韩语语音。口语环节只提供计时和自查，不录音。译文供参考，没有自动评判作文或口语的功能。
 
-[单文件页面](./index.html)可以下载后使用。在线版通过 GitHub Pages 从 main 分支根目录发布。首次联网打开并完成缓存后，支持 Service Worker 的浏览器可以断网复习。
+## 教材依据与选材
 
-## 内容来源
+依据延世大学韩国语学堂的[分级课程目标](https://yskli.com/course.php?mid=E01_01)和《新延世韩国语》各册单元表组织。主题、语法形式和原书相对应，讲解、双语文章、例句和练习独立编写。词汇按场景选编，并非完整教材词汇索引。不同印次、译名和专题归类可能存在差异。
 
-课程范围参考[第一册中文书目](https://item.xhsd.com/items/110000104852562)、[第二册中文书目](https://www.yuntaigo.com/book.action?recordid=bm1uYXp6bWM5Nzg3NTIzMjI3MjY4)、[第一册后半册目录](https://www.yes24.com/product/goods/65487273)和[第二册后半册目录](https://www.yes24.com/product/goods/74588582)。
-
-语法编排参考[高校课程周计划](https://www.hpu.edu/study-abroad/programs/asia/sch-fall26catalog.pdf#page=17)及查理大学的[第一册教学资料](https://is.cuni.cz/studium/eng/predmety/index.php?did=260134&do=download&kod=AKO100117#page=6)和[第二册课程大纲](https://www.is.cuni.cz/studium/predmety/index.php?do=predmet&kod=AKO100147)。按每课四个主要用法编排，共 160 个核心语法点，第一阶段另有实用数字专题。
-
-本项目为独立复习资料。讲解、例句和练习为自编，词汇按场景选编并含拓展内容。1,675 张卡片包含跨阶段复现和一词多义，按韩语词头去重后共 1,550 个，不等同于教材逐词索引。
+- [第一册中文书目](https://item.xhsd.com/items/110000104852562)与[第二册中文书目](https://www.yuntaigo.com/book.action?recordid=bm1uYXp6bWM5Nzg3NTIzMjI3MjY4)可核对起始两册。语法参考[课程周计划](https://www.hpu.edu/study-abroad/programs/asia/sch-fall26catalog.pdf#page=17)及查理大学[前册资料](https://is.cuni.cz/studium/eng/predmety/index.php?did=260134&do=download&kod=AKO100117#page=6)和[后册教学大纲](https://www.is.cuni.cz/studium/predmety/index.php?do=predmet&kod=AKO100147)。
+- 在出版社的[第 3 册上半册](https://www.yonseikorean.com/ekorean/main/cont/view?contSeq=4732)和[下半册](https://www.yonseikorean.com/ekorean/main/cont/view?contSeq=4739)书页选择 Preview，可查阅单元构成。
+- 在出版社的[第 4 册上半册](https://www.yonseikorean.com/ekorean/main/cont/view?contSeq=4746)和[下半册](https://www.yonseikorean.com/ekorean/main/cont/view?contSeq=4747)书页选择 Preview，可查阅单元构成。
+- 在出版社的[第 5 册上半册](https://www.yonseikorean.com/ekorean/main/cont/view?contSeq=6129)和[下半册](https://www.yonseikorean.com/ekorean/main/cont/view?contSeq=6130)书页选择 Preview，可查阅单元构成。
+- 在出版社的[第 6 册上半册](https://www.yonseikorean.com/ekorean/main/cont/view?contSeq=4757)和[下半册](https://www.yonseikorean.com/ekorean/main/cont/view?contSeq=6132)书页选择 Preview，可查阅单元构成。
