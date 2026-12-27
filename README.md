@@ -13,13 +13,19 @@
 | 第 5 册 | [第 1–10 课](https://zjumxy.github.io/yonsei-korean-1/#home/5-1) | [第 11–20 课](https://zjumxy.github.io/yonsei-korean-1/#home/5-2) | 社会议题、论据与反方观点 |
 | 第 6 册 | [第 1–10 课](https://zjumxy.github.io/yonsei-korean-1/#home/6-1) | [第 11–20 课](https://zjumxy.github.io/yonsei-korean-1/#home/6-2) | 学术阅读、研究问题与限时陈述 |
 
+## 规则与用法
+
+每个阶段都提供“怎么判断”和“换个例子”，共 443 条语法和补充用法。打开语法条目即可练习，答题后可展开对应的判断步骤和双语例句。每十课单独出题，只回顾之前阶段的内容。
+
+第一阶段可直接打开[数词选择](https://zjumxy.github.io/yonsei-korean-1/#grammar/9/guide)、[1–99 的构成](https://zjumxy.github.io/yonsei-korean-1/#grammar/9/numbers)、[月份标音](https://zjumxy.github.io/yonsei-korean-1/#grammar/9/months)、[换单位练习](https://zjumxy.github.io/yonsei-korean-1/#grammar/9/mental)、[三类词尾](https://zjumxy.github.io/yonsei-korean-1/#grammar/4/irregular)和[收音与助词](https://zjumxy.github.io/yonsei-korean-1/#grammar/2/batchim)。
+
 ## 练习方式
 
 - 每日复习安排 10 张词卡和 5 道习题。词卡按回忆情况安排复习日期，练习题优先考虑错题和新题。
 - “语法串讲”按表达意图比较相近形式。对应课次可以回到该课的双语情境或阅读文本。第五册补充的辨析用法带有“对比拓展”标记。
 - 第 3–6 册可先读一篇短文，听读、隐藏译文和还原长句。再逐句做中译韩，打开参考译文自行核对。每课的口头或书面任务配有自查清单，完成后可手动标记。
 - 单词支持按场景筛选、双向回忆和韩文拼写。标星的词卡与语法专题在“我的复习”中查看。电脑上可按 / 搜索，用空格翻卡，按数字键评分或选答案。
-- 共 120 课、97 个语法专题、130 组跨阶段回顾、3,275 张词卡和 970 道练习。跨阶段会结合新语境复现旧词。词卡按韩语词头去重后有 3,037 个，含短语和多义词。
+- 共 120 课、97 个语法专题、130 组跨阶段回顾、3,313 张词卡和 1,170 道练习。跨阶段会结合新语境复现旧词。词卡按韩语词头去重后有 3,063 个，含短语和多义词。
 
 ## 进度与隐私
 
