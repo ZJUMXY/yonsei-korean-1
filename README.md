@@ -35,6 +35,10 @@
 
 ## 预录韩语
 
+[打开六种韩语音色试听](https://zjumxy.github.io/yonsei-korean-1/voices.html) · [直接盲听](https://zjumxy.github.io/yonsei-korean-1/voices.html?blind=1)
+
+试听页收录第一阶段的 10 条词句。每条都可以对照试听 Supertonic 3 的 M2、M1、F1 和 Edge TTS 的 InJoon、Hyunsu Multilingual、SunHi。点击爱心收藏后，可以单独连播已收藏的音色。试听页独立于课程，收藏保存在当前设备的浏览器中。
+
 六册均播放由 Supertonic 3 在本地合成的同一预设男声。所有朗读为 AI 合成，供语言练习使用。发音可能有误，尤其是短词、多义词和连续数字。
 
 - 右上角设置里有 0.65×、0.8×、0.9×、1× 和 1.15× 五档语速。可以点“试听”比较同一个例句。跟读整句可先试 0.8×，分辨单个音节可试 0.65×。

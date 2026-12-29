@@ -1,4 +1,4 @@
-const version='yonsei-1-b36252b5f341',base=self.registration.scope;
+const version='yonsei-1-1e87c83403f8',base=self.registration.scope;
 const voicePrefix=new URL('ko/v1/',base).href;
 const voiceCache='ykr-audio-v1',pending=new Map();
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','./manifest.webmanifest','./icon.png'])).then(()=>self.skipWaiting())));
@@ -28,7 +28,12 @@ async function clip(e){
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET'||!e.request.url.startsWith(base))return;
  if(e.request.url.startsWith(voicePrefix)){e.respondWith(clip(e).catch(()=>new Response(null,{status:503})));return}
- const key=e.request.mode==='navigate'?base:e.request.url;
+ const url=new URL(e.request.url);
+ const home=new URL(base);
+ // Keep the course and the standalone voice comparison separate offline.
+ const key=e.request.mode!=='navigate'?e.request.url:
+  (url.pathname===home.pathname||url.pathname===home.pathname+'index.html')?base:
+  new URL(url.pathname,base).href;
  e.respondWith((async()=>{
   const c=await caches.open(version);
   try{const res=await fetch(e.request);if(res.ok&&res.status===200)await c.put(key,res.clone()).catch(()=>{});return res}
