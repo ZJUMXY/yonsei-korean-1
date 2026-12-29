@@ -35,6 +35,10 @@
 
 ## 预录韩语
 
+[Hyunsu 五档语速试听](https://zjumxy.github.io/yonsei-korean-1/hyunsu.html)
+
+同一组第一阶段词句分别以原速、+10%、+20%、+30%、+40% 合成。可以连听五档或将当前选择与原速对照。单词与例句的语速分别保存在当前浏览器，只用于试听。
+
 [打开六种韩语音色试听](https://zjumxy.github.io/yonsei-korean-1/voices.html) · [直接盲听](https://zjumxy.github.io/yonsei-korean-1/voices.html?blind=1)
 
 试听页收录第一阶段的 10 条词句。每条都可以对照试听 Supertonic 3 的 M2、M1、F1 和 Edge TTS 的 InJoon、Hyunsu Multilingual、SunHi。点击爱心收藏后，可以单独连播已收藏的音色。试听页独立于课程，收藏保存在当前设备的浏览器中。

@@ -106,6 +106,7 @@ em.minor{display:none}.engine,.voiceName{white-space:nowrap}
 <div id="choices"></div>
 <div class="actions"><button class="sequence" id="all"></button><button class="sequence ghost" id="fav"></button></div>
 <p id="guide" aria-live="polite"></p>
+<a class="tiny" id="paceLink" href="https://zjumxy.github.io/yonsei-korean-1/hyunsu.html" style="width:fit-content;margin:13px auto 0;padding:8px 14px" hidden>Hyunsu · 对比五档语速 →</a>
 </section>
 </div>
 <section class="playlist" id="list"><div class="panelHead"><h2>试听列表</h2><span class="num">第一阶段 · 10 条</span></div><div id="tracks"></div></section>
@@ -213,6 +214,7 @@ function drawTrack(){
  $$('[data-track]').forEach((b,i)=>b.setAttribute('aria-current',i===cur));
 }
 function sync(){
+ $('#paceLink').hidden=blind;
  $('#blind').innerHTML=icon(blind?'eye':'hide')+(blind?'揭晓音色':'盲听模式');
  $('#blind').setAttribute('aria-pressed',blind);
  $('#replay').innerHTML=icon(mode?'stop':'play');$('#replay').className=mode?'':'play';
