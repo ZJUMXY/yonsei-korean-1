@@ -183,6 +183,8 @@ dialog>.soundRail{position:sticky;bottom:5px;left:0;transform:none;width:max-con
 @media(max-width:365px){.soundRail{font-size:12px;gap:6px;padding-left:11px}.endAudio{padding:8px 10px}.soundRail .levelBars{display:none}}
 @media(prefers-reduced-motion:reduce){.levelBars b{animation:none}}
 
+.tempoTest{display:flex;align-items:center;gap:15px;justify-content:space-between;padding:14px 16px;background:var(--soft);border-radius:13px;margin:13px 0}.tempoTest b{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.tempoTest span{font-size:16px;line-height:1.6;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}.tempoTest button{flex:none;gap:6px;font-size:14px;min-height:42px;padding:10px 13px}.tempoTest button.playing{box-shadow:inset 0 0 0 1px var(--blue)}
+@media(max-width:430px){.tempoTest{padding:12px;gap:9px}.tempoTest button{padding:9px}.tempoTest span{font-size:15px}}
 </style>
 </head>
 <body>
@@ -954,6 +956,7 @@ function heroArt(b){
  return src
 }
 const motto=[['오늘도','파이팅!'],['같이','해 봐요!'],['한 걸음','더!'],['끝까지','가요!'],['자신 있게','말해요!'],['함께','이야기해요!'],['한 문장','더!'],['생각을','나눠요!'],['깊이','읽어요!'],['다르게','생각해요!'],['근거를','찾아요!'],['함께','토론해요!']];
+const voiceSpeeds=[0.65,0.8,0.9,1,1.15];
 const legacyKey='yonsei.first10.v1',v2Key='yonsei.course.v2',key='yonsei.course.v3',today=()=>{const d=new Date();return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;--i){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const ids=allIdx,count=o=>Object.keys(o).length;
@@ -1243,8 +1246,9 @@ function popup(name,body){
 }
 function toolsPanel(){
  const refs=[['https://cn.ktown4u.com/iteminfo?goods_no=52524','https://www.hpu.edu/study-abroad/programs/asia/sch-fall26catalog.pdf#page=17'],['https://www.yes24.com/product/goods/65487273','https://is.cuni.cz/studium/eng/predmety/index.php?did=260134&do=download&kod=AKO100117#page=6'],['https://www.yuntaigo.com/book.action?recordid=bm1uYXp6bWM5Nzg3NTIzMjI3MjY4','https://www.hpu.edu/study-abroad/programs/asia/sch-fall26catalog.pdf#page=20'],['https://www.yes24.com/product/goods/74588582','https://www.is.cuni.cz/studium/predmety/index.php?do=predmet&kod=AKO100147'],...[4732,4739,4746,4747,6129,6130,4757,6132].map(id=>['https://www.yonseikorean.com/ekorean/main/cont/view?contSeq='+id,'https://www.yonseikorean.com/ekorean/main/cont/sampleWebView?contSeq='+id])][scope];
- popup('学习记录与设置',`<div class="between"><strong>韩语朗读速度</strong><select id="speed" aria-label="朗读速度">${[0.65,0.8,0.9,1,1.15].map(n=>option(n,n+' ×',state.speed)).join('')}</select></div>
- <p>六册使用同一位 AI 合成的韩语男声（Supertonic 3）。设备播放相同的预录音频，不调用系统语音。想在两台设备上听到同样的语速，请将上方倍速调成一致。</p><p>点击喇叭播放，再点一次停止。录音按需加载，浏览器允许时会缓存听过的内容。加载失败时请检查网络后重试。</p>
+ popup('学习记录与设置',`<div class="between"><strong>韩语朗读速度</strong><select id="speed" aria-label="朗读速度">${voiceSpeeds.map(n=>option(n,n===1?'1 × 原速':n+' ×',state.speed)).join('')}</select></div>
+ <div class="tempoTest"><div><b>试听当前语速</b><span lang="ko">${W[D.w[0]][4]}</span></div>${btn('say',I('sound',18)+'试听','secondary','id="tryRate" aria-label="试听当前语速" data-kr="'+esc(W[D.w[0]][4])+'"')}</div>
+ <p>慢速适合分辨音节。跟读整句时，可以先试 0.8×，再切回 1× 听原来的节奏。六册都使用同一位 AI 合成的韩语男声（Supertonic 3）。</p><p>点击喇叭播放，再点一次停止。录音按需加载，浏览器允许时会缓存听过的内容。加载失败时请检查网络后重试。</p>
  <h3>跨设备接着学</h3><p>进度只保存在当前浏览器，没有自动同步。在原设备导出文件，传到新设备后导入。文件包含各阶段的进度和练习草稿。导入前可以先导出备份。</p>
  <div class="actions">${btn('export','导出记录','primary')}${btn('import','导入记录','secondary')}</div>
  <h3>词卡多久再见？</h3><p>「忘了」10 分钟后可在“我的复习”重练。「模糊」隔 1 天再练。连续选「记住了」依次间隔 2、4、7、15、30、60 天，连续三次算熟悉。每日任务优先抽到期词和错题。</p>
@@ -1280,27 +1284,90 @@ soundRail.className='soundRail';
 soundRail.hidden=true;
 soundRail.innerHTML='<i class="levelBars" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span class="railState" role="status"></span><button type="button" class="endAudio" aria-label="停止播放">停止</button>';
 document.body.append(soundRail);
-let activeSound=null;
+
+// Change duration directly in decoded mono PCM. Duplicate or omit a pitch period only
+// where the surrounding waveform matches. Sibilants and attacks have lower scores,
+// so more of a time change falls on steady vowels and gaps.
+function fitTempo(src,rate,sr){
+ if(rate===1)return src;
+ const N=src.length,goal=Math.round(N/rate),slow=rate<1,diff=Math.abs(goal-N);
+ const ms=sr/1000,hop=Math.round(ms*3),win=Math.round(ms*11),low=Math.round(ms*3.15),high=Math.round(ms*14.8);
+ if(N<8*high)return src;
+ const dst=new Float32Array(goal+high+win),weight=new Float32Array(win);
+ for(let k=0;k<win;k++)weight[k]=.5-.5*Math.cos(Math.PI*(k+.5)/win);
+ const inc=diff/N,marks=[];
+ const stride=4,smooth=new Float32Array(N);
+ for(let i=2;i<N-1;i++)smooth[i]=.25*(src[i-1]+src[i+1])+.5*src[i];
+ const cap=N-high-win-Math.round(6*ms);
+ for(let a=Math.round(5*ms);a<cap;a+=hop){
+  let e=0,best=-2,p=low;
+  for(let i=0;i<win;i+=stride){let v=smooth[a+i];e+=v*v}
+  if(e<.00007){
+   p=Math.round(ms*8);
+   let after=0;for(let i=0;i<win;i+=stride)after+=smooth[a+p+i]**2;
+   if(after<.00007)best=.97;
+  }
+  if(best<0){
+   let coarse=-2;
+   for(let lag=low;lag<=high;lag+=stride){
+    let prod=0,e2=0;
+    for(let i=0;i<win;i+=stride){const x=smooth[a+i],y=smooth[a+i+lag];prod+=x*y;e2+=y*y}
+    const quality=2*prod/(1e-10+e+e2)-.00007*lag;
+    if(quality>coarse){p=lag;coarse=quality}
+   }
+   const centre=p;
+   if(coarse<.31)continue;
+   for(let lag=Math.max(low,centre-4);lag<=Math.min(high,centre+4);lag++){
+    let dot=0,total=0;
+    for(let i=0;i<win;i++){const x=src[a+i],y=src[a+lag+i];dot+=x*y;total+=x*x+y*y}
+    const score=2*dot/(total+1e-10);
+    if(score>best){best=score;p=lag}
+   }
+  }
+  if(best>.37)marks.push({a,p,q:best,mid:a+(p+win)/2});
+ }
+ let read=0,write=0,done=0,next=0;
+ while(next<marks.length&&done<diff){
+  let best=-Infinity,which=-1;
+  for(let i=next;i<marks.length;i++){
+   const mark=marks[i];
+   if(mark.a<read){next=i+1;continue}
+   const lag=(mark.mid*inc-done-mark.p*.5)/ms;
+   if(lag>17&&which!==-1)break;
+   const merit=mark.q-.012*Math.abs(lag)-.00062*lag*lag;
+   if(merit>best){best=merit;which=i}
+  }
+  if(which<0)break;
+  const {a,p}=marks[which];next=which+1;
+  const overlap=Math.min(win,Math.floor(p*1.08)),base=a+Math.floor((win-overlap)*.5);
+  const end=base+(slow?p:0),to=base+(slow?0:p);
+  if(done+p>diff+Math.round(4*ms))break;
+  dst.set(src.subarray(read,end),write);write+=end-read;
+  for(let j=0;j<overlap;j++){
+   const z=weight[Math.floor(j*win/overlap)];dst[write++]=src[end+j]*(1-z)+src[to+j]*z
+  }
+  done+=p;read=to+overlap;
+ }
+ dst.set(src.subarray(read,read+Math.max(0,goal-write)),write);
+ return dst.subarray(0,goal)
+}
+
+let activeSound=null,speechContext=null,decodeContext=null,tempoWorker=null,workerUnavailable=false,serial=0;
+const recentVoice=new Map(),pendingTempo=new Map();
 function clearAudio(item){
  if(!item||item!==activeSound)return;
- clearTimeout(item.timer);
- item.btn.classList.remove('playing','buffering');
- item.btn.removeAttribute('aria-busy');
+ activeSound=null;
+ clearTimeout(item.timer);item.controller.abort();
+ const job=pendingTempo.get(item.no);
+ if(job){pendingTempo.delete(item.no);job.resolve(null)}
+ if(item.node){item.node.onended=null;try{item.node.stop()}catch{}item.node.disconnect()}
+ item.btn.classList.remove('playing','buffering');item.btn.removeAttribute('aria-busy');
  item.btn.setAttribute('aria-pressed','false');
  soundRail.hidden=true;
- activeSound=null;
- if(item.objectURL)URL.revokeObjectURL(item.objectURL);
- item.player.onended=item.player.onplaying=item.player.onloadedmetadata=item.player.onerror=item.player.onwaiting=null
 }
-function stopVoice(){
- const current=activeSound;
- if(!current)return;
- clearAudio(current);
- if(current.node){current.node.onended=null;current.node.stop();current.node.disconnect()}
- current.player.pause();current.player.removeAttribute('src');current.player.load()
-}
+function stopVoice(){clearAudio(activeSound)}
 function voiceFailure(item,text){
- if(!item||activeSound!==item)return;
+ if(activeSound!==item)return;
  stopVoice();
  const msg=modal.open?modal.querySelector('.voiceError'):null;
  if(msg){msg.textContent=text;msg.hidden=false}
@@ -1308,106 +1375,140 @@ function voiceFailure(item,text){
 }
 function prepareAudioBar(record,waiting){
  if(record!==activeSound)return;
- soundRail.querySelector('.railState').textContent=waiting?'正在加载 AI 韩语录音…':'AI 韩语朗读  ·  '+state.speed+'×';
+ soundRail.querySelector('.railState').textContent=waiting?'正在准备 AI 韩语录音…':'AI 韩语朗读 · '+record.speed+'×';
  record.btn.classList.toggle('buffering',waiting);
  record.btn.classList.toggle('playing',!waiting);
  record.btn.setAttribute('aria-busy',String(waiting));
  record.btn.setAttribute('aria-pressed','true');
- let host=modal.open?modal:document.body;
+ const host=modal.open?modal:document.body;
  if(soundRail.parentNode!==host)host.append(soundRail);
- soundRail.classList.toggle('waiting',waiting);
- soundRail.hidden=false
+ soundRail.classList.toggle('waiting',waiting);soundRail.hidden=false
 }
-async function rememberClip(src){
- if(!window.isSecureContext||location.protocol==='file:'||!('caches' in window))return;
- try{
-  const url=new URL(src,document.baseURI).href,c=await caches.open('ykr-audio-v1');
-  if(await c.match(url))return;
-  const res=await fetch(url,{cache:'force-cache'});
-  if(res.ok&&res.status===200&&res.headers.get('content-type')?.includes('audio'))await c.put(url,res)
- }catch{}
+function bundledVoice(src,signal){
+ // Classic script containers allow file:// use without cross-origin local fetch.
+ return new Promise((resolve,reject)=>{
+  const tag=document.createElement('script');
+  function done(){tag.remove();tag.receive=null;tag.onerror=tag.onload=null;signal.removeEventListener('abort',fail)}
+  function fail(){done();reject(new Error('Recording not found'))}
+  tag.receive=encoded=>{
+   try{const bytes=atob(encoded),a=new Uint8Array(bytes.length);
+    for(let i=0;i<a.length;i++)a[i]=bytes.charCodeAt(i);
+    done();resolve(a.buffer)
+   }catch{fail()}
+  };
+  tag.src=src.replace(/\.mp3$/,'.js');tag.onerror=tag.onload=fail;
+  signal.addEventListener('abort',fail,{once:true});document.head.append(tag)
+ })
 }
-
-let speechContext;
-function resizeSpeech(input,rate,sampleRate){
- if(rate===1)return input;
- // Pitch-preserving overlap/add for offline playback. Match neighboring voiced frames before crossfading.
- const hop=Math.round(sampleRate*.022),search=Math.round(sampleRate*.008),outLen=Math.ceil(input.length/rate);
- if(input.length<4*hop)return input;
- const y=new Float32Array(outLen+2*hop),src=new Float32Array(input.length+3*hop);
- src.set(input);y.set(src.subarray(0,2*hop));
- for(let k=hop;k<outLen;k+=hop){
-  const center=Math.round(k*rate);
-  let best=center,top=-2;
-  let energy=0;
-  for(let i=0;i<hop;i+=8)energy+=y[k+i]*y[k+i];
-  if(energy>1e-5){
-   const merit=(p,stride)=>{
-    let s=0,q=1e-9;
-    for(let i=0;i<hop;i+=stride){const x=src[p+i];s+=x*y[k+i];q+=x*x}
-    return s/Math.sqrt(q)-Math.abs(center-p)/search*.0004
-   };
-   for(let p=center-search;p<=center+search;p+=5){let score=merit(p,8);if(score>top){top=score;best=p}}
-   const coarse=best;top=-2;
-   for(let p=coarse-4;p<=coarse+4;p++){const score=merit(p,8);if(score>top){best=p;top=score}}
-  }
-  for(let i=0;i<hop;i++){const w=i/hop;y[k+i]=y[k+i]*(1-w)+src[best+i]*w;y[k+hop+i]=src[best+hop+i]}
+async function loadRecording(src,signal){
+ if(location.protocol==='file:'&&document.documentElement.dataset.voicePack==='local')return bundledVoice(src,signal);
+ const url=new URL(src,document.baseURI).href;
+ let cache;
+ if(location.protocol!=='file:'&&window.isSecureContext){
+  try{cache=await caches.open('ykr-audio-v1');const stored=await cache.match(url);
+   if(stored&&stored.ok){const a=await stored.arrayBuffer();if(a.byteLength>240)return a}
+  }catch{}
  }
- return y.subarray(0,outLen)
+ if(signal.aborted)return null;
+ const result=await fetch(url,{signal});
+ if(!result.ok)throw Error('No recording');
+ const data=await result.arrayBuffer();
+ const start=new Uint8Array(data)[0];
+ if(data.byteLength<=240||(start!==0xff&&start!==0x49))throw Error('Bad recording');
+ if(cache&&!navigator.serviceWorker?.controller){
+  cache.put(url,new Response(data.slice(0),{headers:{'Content-Type':'audio/mpeg'}})).catch(()=>{})
+ }
+ return data
 }
-async function playStored(current,src){
+async function decodeVoice(src,ctx,signal){
+ if(recentVoice.has(src)){
+  const value=recentVoice.get(src);recentVoice.delete(src);recentVoice.set(src,value);return value
+ }
+ const bytes=await loadRecording(src,signal);if(!bytes||signal.aborted)return null;
+ const Off=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+ if(!decodeContext&&Off)try{decodeContext=new Off(1,1,24000)}catch{}
+ let decoded;
+ try{decoded=await (decodeContext||ctx).decodeAudioData(bytes.slice(0))}
+ catch(e){if(!decodeContext||signal.aborted)throw e;decoded=await ctx.decodeAudioData(bytes)}
+ if(signal.aborted)return null;
+ const rec={samples:decoded.getChannelData(0).slice(),hz:decoded.sampleRate};
+ if(decoded.duration<=12){
+  recentVoice.set(src,rec);
+  while(recentVoice.size>8)recentVoice.delete(recentVoice.keys().next().value)
+ }
+ return rec
+}
+function discardWorker(){
+ workerUnavailable=true;
+ if(tempoWorker){tempoWorker.terminate();tempoWorker=null}
+ for(const job of pendingTempo.values())job.resolve(null);
+ pendingTempo.clear()
+}
+function runTempo(item,record){
+ const {samples,hz}=record;
+ if(item.speed===1)return samples;
+ if(!workerUnavailable&&!tempoWorker){
+  let workerURL;
+  try{
+   const code=fitTempo.toString()+';\nself.onmessage=function({data:d}){const y=fitTempo(d.samples,d.speed,d.hz);self.postMessage({no:d.no,y},[y.buffer])}';
+   workerURL=URL.createObjectURL(new Blob([code],{type:'application/javascript'}));
+   tempoWorker=new Worker(workerURL);
+   tempoWorker.onmessage=({data})=>{
+    const job=pendingTempo.get(data.no);if(!job)return;
+    pendingTempo.delete(data.no);job.resolve(data.y)
+   };
+   tempoWorker.onerror=e=>{e.preventDefault();discardWorker()};
+   tempoWorker.onmessageerror=discardWorker
+  }catch{discardWorker()}
+  finally{if(workerURL)URL.revokeObjectURL(workerURL)}
+ }
+ if(!tempoWorker)return fitTempo(samples,item.speed,hz);
+ return new Promise(resolve=>{
+  pendingTempo.set(item.no,{resolve});
+  try{const copy=samples.slice();tempoWorker.postMessage({no:item.no,samples:copy,hz,speed:item.speed},[copy.buffer])}
+  catch{discardWorker()}
+ }).then(y=>y||(activeSound===item?fitTempo(samples,item.speed,hz):null))
+}
+async function startRecording(current,src){
  const AC=window.AudioContext||window.webkitAudioContext;
- if(!AC||!('caches' in window))throw Error('No local cache');
+ if(!AC)throw Error('No Web Audio');
  if(!speechContext||speechContext.state==='closed')speechContext=new AC();
- const ctx=speechContext,url=new URL(src,document.baseURI).href;
- const resume=ctx.resume();
- const c=await caches.open('ykr-audio-v1'),r=await c.match(url);
- if(!r)throw Error('Not yet cached');
- const bytes=await r.arrayBuffer();
- const decoded=await ctx.decodeAudioData(bytes);
- await resume;if(current!==activeSound)return;
- const data=resizeSpeech(decoded.getChannelData(0),state.speed,ctx.sampleRate);
- const buffer=ctx.createBuffer(1,data.length,ctx.sampleRate);buffer.getChannelData(0).set(data);
- const source=ctx.createBufferSource();current.node=source;
- source.buffer=buffer;source.connect(ctx.destination);
- source.onended=()=>{source.disconnect();clearAudio(current)};
- source.start();clearTimeout(current.timer);prepareAudioBar(current,false)
+ const ctx=speechContext;
+ // Resume immediately in the click event, before any network or decoding work.
+ const [ready,record]=await Promise.all([ctx.resume(),decodeVoice(src,ctx,current.controller.signal)]);
+ if(current!==activeSound||!record)return;
+ const data=await runTempo(current,record);
+ if(current!==activeSound||!data)return;
+ const buffer=ctx.createBuffer(1,data.length,record.hz);
+ buffer.getChannelData(0).set(data);
+ const node=ctx.createBufferSource();current.node=node;
+ node.buffer=buffer;node.connect(ctx.destination);
+ node.onended=()=>clearAudio(current);
+ // The waveform has already been adjusted: output runs at unity, including in Safari.
+ node.start();
+ clearTimeout(current.timer);
+ current.timer=setTimeout(()=>clearAudio(current),Math.ceil(buffer.duration*1000)+3500);
+ prepareAudioBar(current,false)
 }
-
-
 function speak(text,button){
- const same=activeSound?.btn===button;
- stopVoice();
+ const same=activeSound?.btn===button;stopVoice();
  if(same)return;
  const src=voiceURL(text);
  if(!src){toast('这条自填内容暂无预录音频');return}
- const player=new Audio(), current={btn:button,player};
+ const current={btn:button,no:++serial,speed:state.speed,controller:new AbortController()};
  activeSound=current;
  if(modal.open){
   let msg=modal.querySelector('.voiceError');
   if(!msg){msg=document.createElement('div');msg.className='voiceError';msg.setAttribute('role','status');modal.querySelector('.modalTop')?.after(msg)}
   msg.hidden=true
  }
- const rate=()=>{player.defaultPlaybackRate=state.speed;player.playbackRate=state.speed;
-  if('preservesPitch' in player)player.preservesPitch=true;
-  if('webkitPreservesPitch' in player)player.webkitPreservesPitch=true};
- const failed=()=>voiceFailure(current,navigator.onLine===false?'本条录音尚未缓存，联网后点喇叭重试':'录音暂未加载成功，点喇叭重试');
- player.onloadedmetadata=rate;
- player.onwaiting=()=>prepareAudioBar(current,true);
- player.onplaying=()=>{if(activeSound===current){clearTimeout(current.timer);rate();prepareAudioBar(current,false);if(navigator.onLine&&!current.saving){current.saving=true;rememberClip(src)}}};
- player.onended=()=>clearAudio(current);
- player.onerror=failed;
  prepareAudioBar(current,true);
- current.timer=setTimeout(failed,25000);
- player.preload='auto';player.setAttribute('playsinline','');
- function start(url){
-  if(activeSound!==current)return;
-  player.src=url;rate();
-  try{const play=player.play();if(play)play.catch(e=>e.name==='NotAllowedError'?voiceFailure(current,'请允许播放音频后再点一次'):failed())}catch{failed()}
- }
- if(!navigator.onLine&&location.protocol!=='file:'&&'caches' in window){
-  playStored(current,src).catch(failed)
- }else start(src);
+ current.timer=setTimeout(()=>voiceFailure(current,'等待播放超时，请点喇叭重试'),25000);
+ startRecording(current,src).catch(e=>{
+  if(current!==activeSound)return;
+  const text=e.name==='NotAllowedError'?'请允许播放音频后再试':navigator.onLine===false?'本条录音尚未缓存，联网后点喇叭重试':'无法播放录音，请重新点读';
+  voiceFailure(current,text)
+ })
 }
 soundRail.querySelector('.endAudio').addEventListener('click',stopVoice);
 modal.addEventListener('close',()=>{if(activeSound&&!modal.open&&modal.contains(activeSound.btn))stopVoice()});
@@ -1418,7 +1519,7 @@ let pending=null;
 function validate(s){
  const num=(v,max)=>Number.isInteger(v)&&v>=0&&v<max,ms=v=>Number.isSafeInteger(v)&&v>0&&v<8640000000000000,dict=(o,f)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.entries(o).every(([k,v])=>f(k,v));
  const id=(k,a)=>/^(0|[1-9]\d*)$/.test(k)&&num(Number(k),a.length);
- if(!s||!dict(s.cards,(k,v)=>id(k,W)&&ms(v.due)&&ms(v.at)&&num(v.level,7))||!dict(s.wrong,(k,v)=>id(k,Q)&&v===1)||!dict(s.q,(k,v)=>id(k,Q)&&num(v,1e8))||!dict(s.favorite,(k,v)=>v===true&&['g','w'].includes(k[0])&&id(k.slice(1),k[0]==='g'?G:W))||![0.65,0.8,0.9,1,1.15].includes(s.speed))throw Error();
+ if(!s||!dict(s.cards,(k,v)=>id(k,W)&&ms(v.due)&&ms(v.at)&&num(v.level,7))||!dict(s.wrong,(k,v)=>id(k,Q)&&v===1)||!dict(s.q,(k,v)=>id(k,Q)&&num(v,1e8))||!dict(s.favorite,(k,v)=>v===true&&['g','w'].includes(k[0])&&id(k.slice(1),k[0]==='g'?G:W)))throw Error();
  let plans=s.plans||(s.day?{0:s.day}:{}),history=s.history||[s.days,{},{},{}];
  if(!Array.isArray(history)||![4,sections.length].includes(history.length)||!history.every(d=>dict(d,(k,v)=>/^\d{4}-\d\d-\d\d$/.test(k)&&v===true)))throw Error();
  while(history.length<sections.length)history.push({});
@@ -1430,7 +1531,7 @@ function validate(s){
  }
  const notes=s.notes||{};
  if(!dict(notes,(k,x)=>/^[1-9]\d*$/.test(k)&&F[k]&&x&&typeof x==='object'&&dict(x,(field,v)=>field==='done'?typeof v==='boolean':field==='checks'?Array.isArray(v)&&v.length<=3&&v.every(c=>typeof c==='boolean'):/^(?:draft|t[0-9])$/.test(field)&&typeof v==='string'&&v.length<=5000)))throw Error();
- return JSON.parse(JSON.stringify({cards:s.cards,wrong:s.wrong,q:s.q,history,notes,favorite:s.favorite,speed:s.speed,plans,scope:num(s.scope,sections.length)?s.scope:0}))
+ return JSON.parse(JSON.stringify({cards:s.cards,wrong:s.wrong,q:s.q,history,notes,favorite:s.favorite,speed:voiceSpeeds.includes(+s.speed)?+s.speed:0.9,plans,scope:num(s.scope,sections.length)?s.scope:0}))
 }
 function combineLegacy(old,limit=1){
  const next=validate(state);
@@ -1671,7 +1772,7 @@ document.addEventListener('change',e=>{
  if(id==='group'){group=value;drawWords()}
  if(id==='wFilter'){wFilter=value;drawWords()}
  if(id==='conjugate'){selectWord(+value);$('#conjugate').focus({preventScroll:true})}
- if(id==='speed'){stopVoice();state.speed=+value;save()}
+ if(id==='speed'){const preview=$('#tryRate'),replay=preview&&activeSound?.btn===preview;stopVoice();state.speed=voiceSpeeds.includes(+value)?+value:0.9;save();if(replay)speak(preview.dataset.kr,preview)}
 });
 document.addEventListener('submit',e=>{
  if(e.target.id!=='spell')return;e.preventDefault();spelling=$('#spell input').value.trim();if(!spelling)return toast('请先输入韩文，或点击“暂时想不起来”');flip()
