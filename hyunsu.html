@@ -155,7 +155,7 @@ const counter=i=>String(i+1).padStart(2,'0');
 const speeds=[0,10,20,30,40],words=[1,2,3],lines=[0,4,5,6,7,8,9];
 const category=i=>words.includes(i)?'word':'line';
 const rateName=v=>v?'+'+v+'%':'原速',time=(v,i)=>samples[v][i][3].toFixed(2)+' 秒';
-const key='yonsei-hyunsu-preview-v1',startPrefs=()=>({word:10,line:20});
+const key='yonsei-hyunsu-preview-v1',startPrefs=()=>({word:20,line:20});
 let prefs=startPrefs(),saved=true;
 try{const val=JSON.parse(localStorage.getItem(key));for(const k of ['word','line'])if(speeds.includes(val?.[k]))prefs[k]=val[k]}catch{saved=false}
 let cur=8,rate=prefs[category(cur)],mode='',token=0,source=null,audioCtx,decoder,delay,anim,info;
@@ -255,7 +255,7 @@ $$('[data-pace]').forEach(b=>b.onclick=()=>{
  const v=+b.dataset.pace;
  prefs[category(cur)]=v;remember();play([[v,cur]])
 });
-$('#reset').onclick=()=>{prefs=startPrefs();remember();stop();notice('已恢复单词 +10%、例句 +20%')};
+$('#reset').onclick=()=>{prefs=startPrefs();remember();stop();notice('单词和例句已恢复为 +20%')};
 $('#replay').onclick=()=>mode?stop():choose(cur);
 $('#all').onclick=()=>mode==='all'?stop():play(speeds.map(v=>[v,cur]),'all');
 $('#ab').onclick=()=>mode==='ab'?stop():play([[0,cur],[prefs[category(cur)]||20,cur]],'ab');
