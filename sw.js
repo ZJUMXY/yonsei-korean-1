@@ -1,4 +1,4 @@
-const version='yonsei-1-264edbbb0814',base=self.registration.scope;
+const version='yonsei-1-0a9c695a6da8',base=self.registration.scope;
 const voicePrefix=new URL('ko/',base).href;
 const voiceCache='ykr-audio-v1',pending=new Map();
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','./manifest.webmanifest','./icon.png'])).then(()=>self.skipWaiting())));
